@@ -32,9 +32,9 @@
 
 ## 2. Diagrama de conexiones físicas (ESP32)
 
-![Diagrama de conexiones del prototipo GasSafe (ESP32)](https://raw.githubusercontent.com/MansillsRich/alarma-gas/main/docs/diagrama-conexiones.svg)
+![Diagrama de circuito final — Prototipo GasSafe (ESP32, montaje directo sin protoboard)](https://raw.githubusercontent.com/MansillsRich/alarma-gas/main/docs/diagrama-circuito.jpg)
 
-Ver archivo fuente en el repositorio: [`docs/diagrama-conexiones.svg`](https://github.com/MansillsRich/alarma-gas/blob/main/docs/diagrama-conexiones.svg).
+Ver archivo fuente en el repositorio: [`docs/diagrama-circuito.jpg`](https://github.com/MansillsRich/alarma-gas/blob/main/docs/diagrama-circuito.jpg).
 
 ---
 
@@ -42,11 +42,11 @@ Ver archivo fuente en el repositorio: [`docs/diagrama-conexiones.svg`](https://g
 
 | Componente | Conexiones / Pines ESP32 | Alimentación y notas técnicas |
 |---|---|---|
-| **ESP32 DevKit (38 pines)** | Entrada **micro USB 5 V**; salidas `3V3` y `GND` hacia protoboard | Recomendado cargador **5 V / 2 A** con cable USB corto (evita reinicios por *brownout*); el regulador interno entrega **3,3 V**. |
-| **Sensor MQ-2** (gas/humo) | `AO` → **`SP` (`GPIO36`)**, `VCC` → `3,3 V`, `GND` → `GND` (vía protoboard) | Usa canal **ADC1** compatible con WiFi activo; alimentado a `3,3 V` sin divisor de voltaje; pin `DO` sin conexión. |
-| **Sensor DHT11** (clima) | `out` → **`G4` (`GPIO4`)**, `+` → `3,3 V`, `-` → `GND` (vía protoboard) | Lectura de temperatura (°C) y humedad relativa (%) cada 2 s. |
-| **Buzzer** (alarma local) | `+` → **`G19` (`GPIO19`)**, `-` → `GND` | Configurable como pasivo (PWM, por defecto) o activo en `config.h`; alarma sonora local independiente de internet. |
-| **Protoboard y cables puente** | Rieles de distribución `3V3` y `GND` | Reparto ordenado de `3,3 V` y tierra común (`GND`) entre la ESP32, MQ-2, DHT11 y buzzer. |
+| **ESP32 DevKit (38 pines)** | Entrada **micro USB 5 V**; salida `3V3` (derivación directa) y pines `GND` dedicados | Recomendado cargador **5 V / 2 A** con cable USB corto (evita reinicios por *brownout*); el regulador interno entrega **3,3 V**. |
+| **Sensor MQ-2** (gas/humo) | `AO` → **`SP` (`GPIO36`)**, `VCC` → `3V3` (derivación directa), `GND` → `GND` | Usa canal **ADC1** compatible con WiFi activo; alimentado a `3,3 V` sin divisor de voltaje; pin `DO` sin conexión. |
+| **Sensor DHT11** (clima) | `out` → **`G4` (`GPIO4`)**, `+` → `3V3` (derivación directa), `-` → `GND` | Lectura de temperatura (°C) y humedad relativa (%) cada 2 s. |
+| **Buzzer** (alarma local) | `+` → **`G19` (`GPIO19`)**, `-` → `GND` (junto a `G19`) | Configurable como pasivo (PWM, por defecto) o activo en `config.h`; alarma sonora local independiente de internet. |
+| **Cables puente (sin protoboard)** | Derivación directa de `3V3` y conexiones directas a `GND` y GPIOs | Montaje directo sin protoboard para mayor firmeza mecánica en el prototipo final. |
 
 ---
 

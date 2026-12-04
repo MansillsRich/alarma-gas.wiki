@@ -14,6 +14,8 @@
 - **Tablero Trello y pruebas:** [RJP- GasSafe](https://trello.com/b/gCvgNjiK/rjp-gassafe)
 - **Firmware ESP32:** [`esp32/alarma_gas/alarma_gas.ino`](https://github.com/MansillsRich/alarma-gas/blob/main/esp32/alarma_gas/alarma_gas.ino)
 - **Plataforma web y backend:** [`servidor/`](https://github.com/MansillsRich/alarma-gas/tree/main/servidor)
+- **Informe técnico EV3:** [`docs/Informe - Detector de gas con monitoreo remoto (E3, 4 dic) (1).pdf`](https://github.com/MansillsRich/alarma-gas/blob/main/docs/Informe%20-%20Detector%20de%20gas%20con%20monitoreo%20remoto%20%28E3,%204%20dic%29%20%281%29.pdf)
+- **Presentación EV3:** [`docs/presentacion-ev3.pptx`](https://github.com/MansillsRich/alarma-gas/blob/main/docs/presentacion-ev3.pptx)
 
 ---
 
